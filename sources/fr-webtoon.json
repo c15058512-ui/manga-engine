@@ -1,0 +1,47 @@
+{
+  "version": "0.1",
+  "id": "fr-webtoon",
+  "mihonId": "8251758253314457060",
+  "packageName": "eu.kanade.tachiyomi.extension.all.webtoons",
+  "contentWarning": "safe",
+  "name": "WEBTOON",
+  "language": "fr",
+  "baseUrl": "https://www.webtoons.com",
+  "nsfw": false,
+  "imageOrigins": ["https://*.pstatic.net"],
+  "imageHeaders": { "Referer": "{baseUrl}/" },
+  "smoke": { "query": "Tower", "title": "A Wimp’s Tower Strategy Guide" },
+  "card": {
+    "title": ".title",
+    "url": "@href",
+    "cover": "img@src"
+  },
+  "operations": {
+    "popular": { "url": "/fr/ranking/popular", "items": "a._ranking_title_a", "pageSize": 20 },
+    "latest": { "url": "/fr/originals?sortOrder=UPDATE", "items": "a._originals_title_a", "pageSize": 20 },
+    "search": { "url": "/fr/search?keyword={query}", "items": "a._card_item", "pageSize": 20 },
+    "series": {
+      "url": "{url}",
+      "idUrl": "/fr/genre/series/list?title_no={id}",
+      "fields": {
+        "title": "h1.subj",
+        "cover": "meta[property=og:image]@content",
+        "description": ".summary",
+        "author": { "select": ".author_area", "transform": "byline" },
+        "status": ".day_info",
+        "genres": ["h2.genre"]
+      },
+      "chapters": {
+        "items": "li._episodeItem",
+        "next": ".paginate a[aria-current=true] + a@href",
+        "fields": {
+          "name": ".subj",
+          "number": "@data-episode-no",
+          "url": "a@href",
+          "date": ".date"
+        }
+      }
+    },
+    "pages": { "url": "{url}", "items": "#_imageList img._images", "value": "@data-url|@src" }
+  }
+}

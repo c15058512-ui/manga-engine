@@ -1,0 +1,51 @@
+{
+  "version": "0.1",
+  "id": "fr-pantheonscan",
+  "mihonId": "1615599506055429686",
+  "packageName": "eu.kanade.tachiyomi.extension.fr.pantheonscan",
+  "contentWarning": "mixed",
+  "name": "Pantheon Scan",
+  "language": "fr",
+  "baseUrl": "https://pantheon-scan.com",
+  "nsfw": false,
+  "imageHeaders": { "Referer": "{baseUrl}/" },
+  "smoke": { "query": "Solo Leveling", "title": "Solo Leveling" },
+  "card": {
+    "title": ".post-title a",
+    "url": ".post-title a@href",
+    "cover": "img@data-src|img@src"
+  },
+  "operations": {
+    "popular": { "url": "/manga/?m_orderby=views&paged={page}", "items": ".page-item-detail.manga" },
+    "latest": { "url": "/manga/?m_orderby=latest&paged={page}", "items": ".page-item-detail.manga" },
+    "search": { "url": "/?s={query}&post_type=wp-manga&paged={page}", "items": ".c-tabs-item__content" },
+    "series": {
+      "url": "{url}",
+      "idUrl": "/manga/{id}/",
+      "idPattern": "/manga/([^/?#]+)",
+      "fields": {
+        "title": ".post-title h1",
+        "cover": ".summary_image img@data-src|.summary_image img@src",
+        "description": ".manga-excerpt .entry-content-single",
+        "author": ".author-content",
+        "status": ".post-status .post-content_item:contains(Status) .summary-content",
+        "genres": [".genres-content a"]
+      },
+      "chapters": {
+        "method": "POST",
+        "url": "/manga/{id}/ajax/chapters/",
+        "items": "li.wp-manga-chapter",
+        "fields": {
+          "name": "a",
+          "url": "a@href",
+          "date": ".chapter-release-date"
+        }
+      }
+    },
+    "pages": {
+      "url": "{url}",
+      "items": ".page-break img",
+      "value": "@data-src|@src"
+    }
+  }
+}

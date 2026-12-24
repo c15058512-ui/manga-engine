@@ -1,0 +1,614 @@
+{
+  "version": "0.1",
+  "platform": "node",
+  "node": "v24.15.0",
+  "startedAt": "2026-12-24T00:16:12.802Z",
+  "ms": 18636,
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0
+  },
+  "sources": [
+    {
+      "id": "en-mangadex",
+      "language": "en",
+      "query": "Yotsuba",
+      "steps": {
+        "popular": {
+          "requests": 1,
+          "retries": [],
+          "count": 20,
+          "title": "Na Honjaman Level-Up",
+          "ok": true,
+          "ms": 966
+        },
+        "latest": {
+          "requests": 1,
+          "retries": [],
+          "count": 20,
+          "title": "I Met the Male Lead in Prison",
+          "ok": true,
+          "ms": 63
+        },
+        "search": {
+          "requests": 1,
+          "retries": [],
+          "count": 19,
+          "title": "Yotsuba to!",
+          "ok": true,
+          "ms": 414
+        },
+        "series": {
+          "requests": 2,
+          "retries": [],
+          "title": "Yotsuba to!",
+          "count": 142,
+          "chapter": "Chapter 114 — Yotsuba & The Teacher",
+          "ok": true,
+          "ms": 1074
+        },
+        "pages": {
+          "requests": 1,
+          "retries": [],
+          "count": 47,
+          "ok": true,
+          "ms": 368
+        },
+        "image": {
+          "requests": 1,
+          "retries": [],
+          "count": 1,
+          "status": 200,
+          "contentType": "image/jpeg",
+          "bytes": 796087,
+          "ok": true,
+          "ms": 415
+        }
+      },
+      "failures": [],
+      "ok": true,
+      "ms": 3300
+    },
+    {
+      "id": "en-mangapill",
+      "language": "en",
+      "query": "Fullmetal Alchemist",
+      "steps": {
+        "popular": {
+          "requests": 1,
+          "retries": [],
+          "count": 10,
+          "title": "Berserk",
+          "ok": true,
+          "ms": 518
+        },
+        "latest": {
+          "requests": 1,
+          "retries": [],
+          "count": 24,
+          "title": "Dame Skill \"Auto Mode\" ga Kakusei shimashita: Are, Guild no Scout no Minasan, Ore wo \"Iranai\" tte Ittemasen deshita?",
+          "ok": true,
+          "ms": 275
+        },
+        "search": {
+          "requests": 1,
+          "retries": [],
+          "count": 6,
+          "title": "Fullmetal Alchemist",
+          "ok": true,
+          "ms": 235
+        },
+        "series": {
+          "requests": 1,
+          "retries": [],
+          "title": "Fullmetal Alchemist",
+          "count": 113,
+          "chapter": "Chapter 108.5",
+          "ok": true,
+          "ms": 418
+        },
+        "pages": {
+          "requests": 1,
+          "retries": [],
+          "count": 27,
+          "ok": true,
+          "ms": 393
+        },
+        "image": {
+          "requests": 1,
+          "retries": [],
+          "count": 1,
+          "status": 200,
+          "contentType": "image/jpeg",
+          "bytes": 103617,
+          "ok": true,
+          "ms": 461
+        }
+      },
+      "failures": [],
+      "ok": true,
+      "ms": 2300
+    },
+    {
+      "id": "en-mangaread",
+      "language": "en",
+      "query": "Naruto",
+      "steps": {
+        "popular": {
+          "requests": 1,
+          "retries": [],
+          "count": 12,
+          "title": "Martial Peak",
+          "ok": true,
+          "ms": 1154
+        },
+        "latest": {
+          "requests": 1,
+          "retries": [],
+          "count": 12,
+          "title": "Legend Of Star General",
+          "ok": true,
+          "ms": 997
+        },
+        "search": {
+          "requests": 1,
+          "retries": [],
+          "count": 5,
+          "title": "NARUTO",
+          "ok": true,
+          "ms": 467
+        },
+        "series": {
+          "requests": 1,
+          "retries": [],
+          "title": "NARUTO",
+          "count": 700,
+          "chapter": "Chapter 700 - Naruto Uzumaki",
+          "ok": true,
+          "ms": 258
+        },
+        "pages": {
+          "requests": 1,
+          "retries": [],
+          "count": 23,
+          "ok": true,
+          "ms": 265
+        },
+        "image": {
+          "requests": 1,
+          "retries": [],
+          "count": 1,
+          "status": 200,
+          "contentType": "image/jpeg",
+          "bytes": 180713,
+          "ok": true,
+          "ms": 339
+        }
+      },
+      "failures": [],
+      "ok": true,
+      "ms": 3482
+    },
+    {
+      "id": "en-manhuaplus",
+      "language": "en",
+      "query": "True Martial World",
+      "steps": {
+        "popular": {
+          "requests": 1,
+          "retries": [],
+          "count": 12,
+          "title": "Martial Peak",
+          "ok": true,
+          "ms": 1298
+        },
+        "latest": {
+          "requests": 1,
+          "retries": [],
+          "count": 12,
+          "title": "I Am the Fated Villain",
+          "ok": true,
+          "ms": 1138
+        },
+        "search": {
+          "requests": 1,
+          "retries": [],
+          "count": 4,
+          "title": "True Martial World",
+          "ok": true,
+          "ms": 448
+        },
+        "series": {
+          "requests": 1,
+          "retries": [],
+          "title": "True Martial World",
+          "count": 73,
+          "chapter": "Chapter 71",
+          "ok": true,
+          "ms": 548
+        },
+        "pages": {
+          "requests": 1,
+          "retries": [],
+          "count": 11,
+          "ok": true,
+          "ms": 217
+        },
+        "image": {
+          "requests": 1,
+          "retries": [],
+          "count": 1,
+          "status": 200,
+          "contentType": "image/jpeg",
+          "bytes": 459297,
+          "ok": true,
+          "ms": 317
+        }
+      },
+      "failures": [],
+      "ok": true,
+      "ms": 3967
+    },
+    {
+      "id": "en-weebcentral",
+      "language": "en",
+      "query": "Death Note",
+      "steps": {
+        "popular": {
+          "requests": 1,
+          "retries": [],
+          "count": 32,
+          "title": "One Piece",
+          "ok": true,
+          "ms": 401
+        },
+        "latest": {
+          "requests": 1,
+          "retries": [],
+          "count": 32,
+          "title": "A Single Aristocrat Enjoys a Different World",
+          "ok": true,
+          "ms": 474
+        },
+        "search": {
+          "requests": 1,
+          "retries": [],
+          "count": 2,
+          "title": "Death Note",
+          "ok": true,
+          "ms": 98
+        },
+        "series": {
+          "requests": 2,
+          "retries": [],
+          "title": "Death Note",
+          "count": 112,
+          "chapter": "Chapter 108.4",
+          "ok": true,
+          "ms": 895
+        },
+        "pages": {
+          "requests": 1,
+          "retries": [],
+          "count": 56,
+          "ok": true,
+          "ms": 277
+        },
+        "image": {
+          "requests": 1,
+          "retries": [],
+          "count": 1,
+          "status": 200,
+          "contentType": "image/png",
+          "bytes": 365539,
+          "ok": true,
+          "ms": 536
+        }
+      },
+      "failures": [],
+      "ok": true,
+      "ms": 2682
+    },
+    {
+      "id": "fr-lelmanga",
+      "language": "fr",
+      "query": "One Punch Man",
+      "steps": {
+        "popular": {
+          "requests": 1,
+          "retries": [],
+          "count": 20,
+          "title": "One Piece",
+          "ok": true,
+          "ms": 1098
+        },
+        "latest": {
+          "requests": 1,
+          "retries": [],
+          "count": 20,
+          "title": "Became the Rebel of the Necromancer Family",
+          "ok": true,
+          "ms": 994
+        },
+        "search": {
+          "requests": 1,
+          "retries": [],
+          "count": 1,
+          "title": "One Punch Man",
+          "ok": true,
+          "ms": 1826
+        },
+        "series": {
+          "requests": 1,
+          "retries": [],
+          "title": "One Punch Man",
+          "count": 108,
+          "chapter": "Chapitre 315",
+          "ok": true,
+          "ms": 140
+        },
+        "pages": {
+          "requests": 1,
+          "retries": [],
+          "count": 13,
+          "ok": true,
+          "ms": 318
+        },
+        "image": {
+          "requests": 1,
+          "retries": [],
+          "count": 1,
+          "status": 200,
+          "contentType": "image/webp",
+          "bytes": 297422,
+          "ok": true,
+          "ms": 435
+        }
+      },
+      "failures": [],
+      "ok": true,
+      "ms": 4811
+    },
+    {
+      "id": "fr-mangascantrad",
+      "language": "fr",
+      "query": "Solo Swordmaster",
+      "steps": {
+        "popular": {
+          "requests": 1,
+          "retries": [],
+          "count": 10,
+          "title": "Tales of Demons and Gods",
+          "ok": true,
+          "ms": 893
+        },
+        "latest": {
+          "requests": 1,
+          "retries": [],
+          "count": 10,
+          "title": "Star Martial God Technique",
+          "ok": true,
+          "ms": 862
+        },
+        "search": {
+          "requests": 1,
+          "retries": [],
+          "count": 1,
+          "title": "Solo Swordmaster",
+          "ok": true,
+          "ms": 422
+        },
+        "series": {
+          "requests": 2,
+          "retries": [],
+          "title": "Solo Swordmaster",
+          "count": 29,
+          "chapter": "Chapitre 29",
+          "ok": true,
+          "ms": 687
+        },
+        "pages": {
+          "requests": 1,
+          "retries": [],
+          "count": 15,
+          "ok": true,
+          "ms": 481
+        },
+        "image": {
+          "requests": 1,
+          "retries": [],
+          "count": 1,
+          "status": 200,
+          "contentType": "image/webp",
+          "bytes": 204330,
+          "ok": true,
+          "ms": 271
+        }
+      },
+      "failures": [],
+      "ok": true,
+      "ms": 3618
+    },
+    {
+      "id": "fr-pantheonscan",
+      "language": "fr",
+      "query": "Solo Leveling",
+      "steps": {
+        "popular": {
+          "requests": 1,
+          "retries": [],
+          "count": 12,
+          "title": "Solo Leveling",
+          "ok": true,
+          "ms": 876
+        },
+        "latest": {
+          "requests": 1,
+          "retries": [],
+          "count": 12,
+          "title": "Amaama Cinderella",
+          "ok": true,
+          "ms": 798
+        },
+        "search": {
+          "requests": 1,
+          "retries": [],
+          "count": 1,
+          "title": "Solo Leveling",
+          "ok": true,
+          "ms": 295
+        },
+        "series": {
+          "requests": 2,
+          "retries": [],
+          "title": "Solo Leveling",
+          "count": 203,
+          "chapter": "chapitre 194",
+          "ok": true,
+          "ms": 785
+        },
+        "pages": {
+          "requests": 1,
+          "retries": [],
+          "count": 12,
+          "ok": true,
+          "ms": 205
+        },
+        "image": {
+          "requests": 1,
+          "retries": [],
+          "count": 1,
+          "status": 200,
+          "contentType": "image/jpeg",
+          "bytes": 538491,
+          "ok": true,
+          "ms": 523
+        }
+      },
+      "failures": [],
+      "ok": true,
+      "ms": 3482
+    },
+    {
+      "id": "fr-sushiscan",
+      "language": "fr",
+      "query": "One Piece",
+      "steps": {
+        "popular": {
+          "requests": 1,
+          "retries": [],
+          "count": 30,
+          "title": "One Piece",
+          "ok": true,
+          "ms": 546
+        },
+        "latest": {
+          "requests": 1,
+          "retries": [],
+          "count": 30,
+          "title": "Black Clover",
+          "ok": true,
+          "ms": 371
+        },
+        "search": {
+          "requests": 1,
+          "retries": [],
+          "count": 7,
+          "title": "One Piece",
+          "ok": true,
+          "ms": 300
+        },
+        "series": {
+          "requests": 1,
+          "retries": [],
+          "title": "One Piece",
+          "count": 293,
+          "chapter": "Chapitre 1180",
+          "ok": true,
+          "ms": 481
+        },
+        "pages": {
+          "requests": 1,
+          "retries": [],
+          "count": 15,
+          "ok": true,
+          "ms": 251
+        },
+        "image": {
+          "requests": 1,
+          "retries": [],
+          "count": 1,
+          "status": 200,
+          "contentType": "image/webp",
+          "bytes": 390800,
+          "ok": true,
+          "ms": 560
+        }
+      },
+      "failures": [],
+      "ok": true,
+      "ms": 2511
+    },
+    {
+      "id": "fr-webtoon",
+      "language": "fr",
+      "query": "Tower",
+      "steps": {
+        "popular": {
+          "requests": 1,
+          "retries": [],
+          "count": 20,
+          "title": "Ton enfant qui me ressemble",
+          "ok": true,
+          "ms": 1065
+        },
+        "latest": {
+          "requests": 1,
+          "retries": [],
+          "count": 20,
+          "title": "Who Made Me a Princess",
+          "ok": true,
+          "ms": 1349
+        },
+        "search": {
+          "requests": 1,
+          "retries": [],
+          "count": 14,
+          "title": "A Wimp’s Tower Strategy Guide",
+          "ok": true,
+          "ms": 957
+        },
+        "series": {
+          "requests": 5,
+          "retries": [],
+          "title": "A Wimp’s Tower Strategy Guide",
+          "count": 42,
+          "chapter": "Ep. 42",
+          "ok": true,
+          "ms": 4688
+        },
+        "pages": {
+          "requests": 1,
+          "retries": [],
+          "count": 140,
+          "ok": true,
+          "ms": 1256
+        },
+        "image": {
+          "requests": 1,
+          "retries": [],
+          "count": 1,
+          "status": 200,
+          "contentType": "image/jpeg",
+          "bytes": 92200,
+          "ok": true,
+          "ms": 168
+        }
+      },
+      "failures": [],
+      "ok": true,
+      "ms": 9483
+    }
+  ]
+}

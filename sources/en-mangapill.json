@@ -1,0 +1,44 @@
+{
+  "version": "0.1",
+  "id": "en-mangapill",
+  "mihonId": "8448310129093543312",
+  "packageName": "eu.kanade.tachiyomi.extension.en.mangapill",
+  "contentWarning": "mixed",
+  "name": "MangaPill",
+  "language": "en",
+  "baseUrl": "https://mangapill.com",
+  "nsfw": false,
+  "imageOrigins": ["https://cdn.readdetectiveconan.com"],
+  "imageHeaders": { "Referer": "{baseUrl}/" },
+  "smoke": { "query": "Fullmetal Alchemist", "title": "Fullmetal Alchemist" },
+  "card": {
+    "title": "a[href^=/manga/] .line-clamp-2",
+    "url": "a[href^=/manga/]@href",
+    "cover": "img@data-src|img@src"
+  },
+  "operations": {
+    "popular": { "url": "/", "items": ".grid.justify-end > div" },
+    "latest": { "url": "/chapters", "items": ".grid.grid-cols-2 > div", "pageSize": 24 },
+    "search": { "url": "/search?q={query}&page={page}", "items": ".grid.justify-end > div" },
+    "series": {
+      "url": "{url}",
+      "idUrl": "/manga/{id}",
+      "fields": {
+        "title": "h1",
+        "cover": ".container img.lazy@data-src",
+        "description": "p.text--secondary",
+        "status": "label:contains(Status) + div",
+        "genres": ["a[href*=/search?genre=]"]
+      },
+      "chapters": {
+        "items": "#chapters a",
+        "fields": { "name": ":scope", "url": "@href" }
+      }
+    },
+    "pages": {
+      "url": "{url}",
+      "items": "chapter-page img.js-page",
+      "value": "@data-src|@src"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "version": "0.1",
+  "id": "en-weebcentral",
+  "mihonId": "2131019126180322627",
+  "packageName": "eu.kanade.tachiyomi.extension.en.weebcentral",
+  "contentWarning": "mixed",
+  "name": "Weeb Central",
+  "language": "en",
+  "baseUrl": "https://weebcentral.com",
+  "nsfw": false,
+  "imageOrigins": ["https://temp.compsci88.com", "https://*.lowee.us", "https://*.planeptune.us"],
+  "imageHeaders": { "Referer": "{baseUrl}/" },
+  "smoke": { "query": "Death Note", "title": "Death Note" },
+  "card": {
+    "title": ".text-ellipsis",
+    "url": "a[href*=/series/]@href",
+    "cover": "picture img@src"
+  },
+  "operations": {
+    "popular": {
+      "url": "/search/data?sort=Popularity&order=Descending&official=Any&anime=Any&adult=False&display_mode=Full%20Display&offset={offset}",
+      "pageSize": 32,
+      "items": "article.bg-base-300"
+    },
+    "latest": {
+      "url": "/search/data?sort=Latest%20Updates&order=Descending&official=Any&anime=Any&adult=False&display_mode=Full%20Display&offset={offset}",
+      "pageSize": 32,
+      "items": "article.bg-base-300"
+    },
+    "search": {
+      "url": "/search/data?text={query}&sort=Best%20Match&order=Descending&official=Any&anime=Any&adult=False&display_mode=Full%20Display&offset={offset}",
+      "pageSize": 32,
+      "items": "article.bg-base-300"
+    },
+    "series": {
+      "url": "{url}",
+      "idUrl": "/series/{id}",
+      "idPattern": "/series/([^/?#]+)",
+      "fields": {
+        "title": "h1",
+        "cover": "picture img@src",
+        "description": "li p.whitespace-pre-wrap",
+        "author": { "select": "li:contains(Author)", "pattern": "^Author[^:]*:\\s*(.+)$" },
+        "status": "li a[href*=included_status=]",
+        "genres": ["li a[href*=included_tag=]"]
+      },
+      "chapters": {
+        "url": "/series/{id}/full-chapter-list",
+        "items": "a[href^=/chapters/]",
+        "fields": { "name": ".grow > span:first-child", "url": "@href", "date": "time@datetime" }
+      }
+    },
+    "pages": {
+      "url": "{url}/images?is_prev=False&reading_style=long_strip",
+      "items": "#chapter-images img[alt^=Page]",
+      "value": "@src"
+    }
+  }
+}
