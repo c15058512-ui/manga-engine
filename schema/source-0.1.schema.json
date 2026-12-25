@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mangareader.app/schema/source-0.1.schema.json",
+  "title": "MangaReader Source Definition v0.1",
+  "type": "object",
+  "required": ["version", "id", "name", "language", "baseUrl", "nsfw", "operations"],
+  "properties": {
+    "version": { "const": "0.1" },
+    "extends": { "type": "string", "minLength": 1 },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "language": { "type": "string", "pattern": "^[a-z]{2}$" },
+    "baseUrl": { "type": "string", "pattern": "^https://[a-z0-9.-]+(:[0-9]+)?$" },
+    "nsfw": { "type": "boolean" },
+    "packageName": { "type": "string", "pattern": "^\\w+(\\.\\w+)+$" },
+    "mihonId": { "type": "string", "pattern": "^\\d+$" },
+    "contentWarning": { "enum": ["safe", "mixed", "nsfw"] },
+    "challenge": { "enum": ["none", "cloudflare", "ddosguard", "login"] },
+    "supportsLatest": { "type": "boolean" },
+    "cookies": { "enum": ["omit", "session"] },
+    "origins": { "type": "array", "items": { "type": "string" } },
+    "imageOrigins": { "type": "array", "items": { "type": "string" } },
+    "headers": { "type": "object", "additionalProperties": { "type": "string" } },
+    "imageHeaders": { "type": "object", "additionalProperties": { "type": "string" } },
+    "smoke": {
+      "type": "object",
+      "required": ["query"],
+      "properties": {
+        "query": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 }
+      }
+    },
+    "card": { "type": "object" },
+    "operations": {
+      "type": "object",
+      "required": ["popular", "latest", "search", "series", "pages"],
+      "properties": {
+        "popular": { "type": "object" },
+        "latest": { "type": "object" },
+        "search": { "type": "object" },
+        "series": { "type": "object" },
+        "pages": { "type": "object" }
+      }
+    }
+  }
+}

@@ -46,14 +46,14 @@
       "fields": {
         "title": "data.attributes.title.en|data.attributes.title.*",
         "cover": { "format": "https://uploads.mangadex.org/covers/{data.id}/{data.relationships.[type=cover_art].attributes.fileName}.512.jpg" },
-        "description": { "select": "data.attributes.description.en", "transform": "plain" },
+        "description": { "select": "data.attributes.description.en|data.attributes.description.*", "transform": "plain" },
         "author": "data.relationships.[type=author].attributes.name",
         "status": "data.attributes.status",
         "genres": ["data.attributes.tags.*.attributes.name.en"]
       },
       "chapters": {
         "kind": "json",
-        "url": "https://api.mangadex.org/manga/{id}/feed?limit=500&offset={offset}&translatedLanguage[]={language}&order[chapter]=desc&includeExternalUrl=0&includeEmptyPages=0",
+        "url": "https://api.mangadex.org/manga/{id}/feed?limit=500&offset={offset}&translatedLanguage[]={language}&includes[]=scanlation_group&order[chapter]=desc&includeExternalUrl=0&includeEmptyPages=0",
         "pageSize": 500,
         "items": "data",
         "total": "total",
@@ -61,7 +61,8 @@
           "name": { "format": "Chapter {attributes.chapter} — {attributes.title}", "select": "attributes.title" },
           "number": "attributes.chapter",
           "url": { "format": "https://mangadex.org/chapter/{id}" },
-          "date": "attributes.publishAt"
+          "date": "attributes.publishAt",
+          "scanlator": "relationships.[type=scanlation_group].attributes.name"
         }
       }
     },

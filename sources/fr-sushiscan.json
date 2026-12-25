@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "extends": "mangastream",
   "id": "fr-sushiscan",
   "mihonId": "6516188872647980679",
   "packageName": "eu.kanade.tachiyomi.extension.fr.sushiscan",
@@ -7,44 +7,19 @@
   "name": "Sushiscan",
   "language": "fr",
   "baseUrl": "https://sushiscan.net",
-  "nsfw": false,
   "imageOrigins": ["https://*.sushiscan.net"],
-  "imageHeaders": { "Referer": "{baseUrl}/" },
   "smoke": { "query": "One Piece", "title": "One Piece" },
-  "card": {
-    "title": "a@title",
-    "url": "a@href",
-    "cover": "img@data-src|img@src"
-  },
   "operations": {
-    "popular": { "url": "/catalogue/?page={page}&order=popular", "items": ".listupd .bsx" },
-    "latest": { "url": "/catalogue/?page={page}&order=update", "items": ".listupd .bsx" },
-    "search": { "url": "/?s={query}&paged={page}", "items": ".listupd .bsx" },
+    "popular": { "url": "/catalogue/?page={page}&order=popular" },
+    "latest": { "url": "/catalogue/?page={page}&order=update" },
     "series": {
-      "url": "{url}",
       "idUrl": "/catalogue/{id}/",
       "fields": {
         "title": "h1.entry-title",
-        "cover": ".thumb img@data-src|.thumb img@src",
-        "description": ".entry-content-single",
         "author": ".infotable tr:contains(Auteur) td:nth-child(2)",
         "status": ".infotable tr:contains(Statut) td:nth-child(2)",
         "genres": [".seriestugenre a"]
-      },
-      "chapters": {
-        "items": "#chapterlist li",
-        "fields": {
-          "name": ".chapternum",
-          "url": "a@href",
-          "date": ".chapterdate"
-        }
       }
-    },
-    "pages": {
-      "url": "{url}",
-      "embeddedJson": "ts_reader.run(",
-      "items": "sources.0.images",
-      "value": "."
     }
   }
 }

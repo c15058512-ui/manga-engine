@@ -23,9 +23,10 @@
     "series": {
       "url": "{url}",
       "idUrl": "/manga/{id}",
+      "idPattern": "/manga/([^?#]+)",
       "fields": {
         "title": "h1",
-        "cover": ".container img.lazy@data-src",
+        "cover": ".container img.lazy@data-src|.container img@src",
         "description": "p.text--secondary",
         "status": "label:contains(Status) + div",
         "genres": ["a[href*=/search?genre=]"]

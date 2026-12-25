@@ -51,7 +51,8 @@
       }
     },
     "pages": {
-      "url": "{url}/images?is_prev=False&reading_style=long_strip",
+      "idPattern": "/chapters/([^/?#]+)",
+      "url": "/chapters/{id}/images?is_prev=False&reading_style=long_strip",
       "items": "#chapter-images img[alt^=Page]",
       "value": "@src"
     }

@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "extends": "madara",
   "id": "en-manhuaplus",
   "mihonId": "9030178752551947945",
   "packageName": "eu.kanade.tachiyomi.extension.en.manhuaplus",
@@ -7,40 +7,13 @@
   "name": "ManhuaPlus",
   "language": "en",
   "baseUrl": "https://manhuaplus.com",
-  "nsfw": false,
   "imageOrigins": ["https://cdn.manhuaplus.com"],
-  "imageHeaders": { "Referer": "{baseUrl}/" },
   "smoke": { "query": "True Martial World", "title": "True Martial World" },
-  "card": {
-    "title": ".post-title a",
-    "url": ".post-title a@href",
-    "cover": "img@data-src|img@src"
-  },
   "operations": {
-    "popular": { "url": "/manga/page/{page}/?m_orderby=views", "items": ".page-item-detail" },
-    "latest": { "url": "/manga/page/{page}/?m_orderby=latest", "items": ".page-item-detail" },
-    "search": { "url": "/page/{page}/?s={query}&post_type=wp-manga", "items": ".c-tabs-item__content" },
     "series": {
-      "url": "{url}",
-      "idUrl": "/manga/{id}/",
-      "fields": {
-        "title": ".post-title h1",
-        "cover": ".summary_image img@data-src|.summary_image img@src",
-        "description": ".summary__content",
-        "author": ".author-content",
-        "status": ".post-status .post-content_item:contains(Status) .summary-content",
-        "genres": [".genres-content a"]
-      },
       "chapters": {
-        "items": ".listing-chapters_wrap li.wp-manga-chapter",
-        "excludeUrlPattern": "/martial-peak/(?:mu-plugins|[d-g]1)(?:_\\d+)?/$",
-        "fields": { "name": "a", "url": "a@href", "date": ".chapter-release-date" }
+        "excludeUrlPattern": "/martial-peak/(?:mu-plugins|[d-g]1)(?:_\\d+)?/$"
       }
-    },
-    "pages": {
-      "url": "{url}",
-      "items": ".reading-content img",
-      "value": "@data-src|@src"
     }
   }
 }

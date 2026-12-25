@@ -1,0 +1,14 @@
+{
+  "name": "manga-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "bundle": "node scripts/bundle.mjs",
+    "smoke": "node runtime.mjs smoke"
+  }
+}

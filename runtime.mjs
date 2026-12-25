@@ -1,17 +1,36 @@
-import { readFile, readdir, writeFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
+import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createSource, validateDefinition } from './core.mjs'
 import { createNodeHost } from './node-host.mjs'
 import { fail } from './normalize.mjs'
+import { resolveDefinition } from './templates.mjs'
 
-export { createSource, createNodeHost, validateDefinition }
+export { createSource, createNodeHost, validateDefinition, resolveDefinition }
 
-export async function loadDefinitions(directory = new URL('./sources/', import.meta.url)) {
+export async function loadTemplates(directory = new URL('./templates/', import.meta.url)) {
+  const templates = {}
+  let files
+  try {
+    files = (await readdir(directory)).filter(f => f.endsWith('.json')).sort()
+  } catch {
+    return templates
+  }
+  for (const file of files) {
+    const path = directory instanceof URL ? new URL(file, directory) : resolve(directory, file)
+    const name = file.slice(0, -'.json'.length)
+    templates[name] = JSON.parse(await readFile(path, 'utf8'))
+  }
+  return templates
+}
+
+export async function loadDefinitions(directory = new URL('./sources/', import.meta.url), templateDir = new URL('./templates/', import.meta.url)) {
+  const templates = await loadTemplates(templateDir)
   const sources = new Map()
   for (const file of (await readdir(directory)).filter(f => f.endsWith('.json')).sort()) {
     const path = directory instanceof URL ? new URL(file, directory) : resolve(directory, file)
-    const source = validateDefinition(JSON.parse(await readFile(path, 'utf8')))
+    const raw = JSON.parse(await readFile(path, 'utf8'))
+    const source = validateDefinition(resolveDefinition(raw, templates))
     if (sources.has(source.id)) fail('definition', 'Duplicate source ' + source.id)
     sources.set(source.id, source)
   }
@@ -41,7 +60,15 @@ async function check(d, host) {
     },
   })
   const start = performance.now()
-  const row = { id: d.id, language: d.language, query: d.smoke?.query, steps: {}, failures: [] }
+  const row = {
+    id: d.id,
+    packageName: d.packageName,
+    mihonId: d.mihonId,
+    language: d.language,
+    query: d.smoke?.query,
+    steps: {},
+    failures: [],
+  }
   async function step(name, perform, summarize) {
     const t = performance.now()
     const result = stepStats = row.steps[name] = { requests: 0, retries: [] }
@@ -85,20 +112,24 @@ async function check(d, host) {
   return row
 }
 
-export async function smoke(definitions, host = createNodeHost()) {
+export async function smoke(definitions, host = createNodeHost(), { concurrency = 4 } = {}) {
   const startedAt = new Date().toISOString()
   const start = performance.now()
   const list = [...definitions]
   if (!list.length) fail('input', 'Select at least one source')
-  const sources = []
-  // Independent sites can run concurrently. Each site still obeys its own request interval.
-  for (let i = 0; i < list.length; i += 4) {
-    sources.push(...await Promise.all(list.slice(i, i + 4).map(d => check(d, host))))
-  }
-  const passed = sources.filter(r => r.ok).length
+  const results = new Array(list.length)
+  let next = 0
+  const workers = Array.from({ length: Math.min(concurrency, list.length) }, async () => {
+    while (next < list.length) {
+      const idx = next++
+      results[idx] = await check(list[idx], host)
+    }
+  })
+  await Promise.all(workers)
+  const passed = results.filter(r => r.ok).length
   return {
     version: '0.1', platform: 'node', node: process.version, startedAt, ms: elapsed(start),
-    summary: { total: sources.length, passed, failed: sources.length - passed }, sources,
+    summary: { total: results.length, passed, failed: results.length - passed }, sources: results,
   }
 }
 
@@ -115,13 +146,14 @@ function printSmoke(report) {
   console.log(report.summary.passed + '/' + report.summary.total + ' passed in ' + report.ms + ' ms')
 }
 
-const usage = 'node runtime.mjs sources | popular|latest <id> [page] | search <id> <query> [page] | ' +
+const usage = 'node runtime.mjs sources | popular|latest <id> [page] | search <id> <query> [page] [--filters k=v] | ' +
   'series <id> <urlOrId> | pages <id> <chapterUrl> | smoke [--sources id,id ...] [--out file.json]'
 
 async function main([command, ...args]) {
   if (!command || command === '--help') return console.log(usage)
   const defs = await loadDefinitions()
   function get(id) {
+    if (!id) fail('input', usage)
     if (!defs.has(id)) fail('input', 'Unknown source ' + id)
     return defs.get(id)
   }
@@ -141,18 +173,38 @@ async function main([command, ...args]) {
     }
     const report = await smoke(ids ? [...new Set(ids)].map(get) : defs.values())
     printSmoke(report)
-    if (output) await writeFile(output, JSON.stringify(report, null, 2) + '\n')
+    if (output) {
+      await mkdir(dirname(resolve(output)), { recursive: true })
+      await writeFile(output, JSON.stringify(report, null, 2) + '\n')
+    }
     if (report.summary.failed) process.exitCode = 1
     return
   }
   if (!['popular', 'latest', 'search', 'series', 'pages'].includes(command)) fail('input', usage)
   const source = createSource(get(args.shift()), createNodeHost())
   const params = []
+  let filters
   if (['search', 'series', 'pages'].includes(command)) {
     if (!args.length) fail('input', usage)
     params.push(args.shift())
   }
+  if (command === 'search') {
+    const fIdx = args.indexOf('--filters')
+    if (fIdx >= 0) {
+      const rawFilter = args[fIdx + 1]
+      if (!rawFilter || !rawFilter.includes('=')) fail('input', usage)
+      args.splice(fIdx, 2)
+      filters = Object.fromEntries(rawFilter.split(',').map(pair => {
+        const eq = pair.indexOf('=')
+        return [pair.slice(0, eq), pair.slice(eq + 1)]
+      }))
+    }
+  }
   if (['popular', 'latest', 'search'].includes(command) && args.length) params.push(Number(args.shift()))
+  if (command === 'search' && filters) {
+    if (params.length === 1) params.push(1)
+    params.push(filters)
+  }
   if (args.length) fail('input', usage)
   console.log(JSON.stringify(await source[command](...params), null, 2))
 }

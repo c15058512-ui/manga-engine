@@ -1,0 +1,40 @@
+{
+  "version": "0.1",
+  "nsfw": false,
+  "imageHeaders": { "Referer": "{baseUrl}/" },
+  "card": {
+    "title": ".post-title a",
+    "url": ".post-title a@href",
+    "cover": "img@data-src|img@src"
+  },
+  "operations": {
+    "popular": { "url": "/manga/page/{page}/?m_orderby=views", "items": ".page-item-detail" },
+    "latest": { "url": "/manga/page/{page}/?m_orderby=latest", "items": ".page-item-detail" },
+    "search": { "url": "/page/{page}/?s={query}&post_type=wp-manga", "items": ".c-tabs-item__content" },
+    "series": {
+      "url": "{url}",
+      "idUrl": "/manga/{id}/",
+      "fields": {
+        "title": ".post-title h1",
+        "cover": ".summary_image img@data-src|.summary_image img@src",
+        "description": ".summary__content",
+        "author": ".author-content",
+        "status": ".post-status .post-content_item:contains(Status) .summary-content|.post-status .post-content_item:contains(Statut) .summary-content",
+        "genres": [".genres-content a"]
+      },
+      "chapters": {
+        "items": ".listing-chapters_wrap li.wp-manga-chapter",
+        "fields": {
+          "name": "a",
+          "url": "a@href",
+          "date": ".chapter-release-date"
+        }
+      }
+    },
+    "pages": {
+      "url": "{url}",
+      "items": ".reading-content img",
+      "value": "@data-src|@src"
+    }
+  }
+}

@@ -16,7 +16,7 @@ test('portable ES modules work in a bare JS realm with just the two host functio
   }
   const context = vm.createContext({}, { codeGeneration: { strings: false, wasm: false } })
   const load = async name => {
-    assert.ok(['./core.mjs', './normalize.mjs', './mapping.mjs', './html.mjs'].includes(name))
+    assert.ok(['./core.mjs', './normalize.mjs', './mapping.mjs', './html.mjs', './url.mjs', './templates.mjs'].includes(name))
     const path = new URL('../' + name, import.meta.url)
     return new vm.SourceTextModule(await readFile(path, 'utf8'), { context, identifier: path.href })
   }
@@ -26,7 +26,12 @@ test('portable ES modules work in a bare JS realm with just the two host functio
   for (const name of ['process', 'fetch', 'require', 'Buffer', 'URL', 'document', 'setTimeout']) {
     assert.equal(vm.runInContext('typeof ' + name, context), 'undefined')
   }
-  const d = JSON.parse(await readFile(new URL('../sources/fr-lelmanga.json', import.meta.url)))
+  const raw = JSON.parse(await readFile(new URL('../sources/fr-lelmanga.json', import.meta.url)))
+  const tpl = JSON.parse(await readFile(new URL('../templates/mangastream.json', import.meta.url)))
+  const templates = await load('./templates.mjs')
+  await templates.link(load)
+  await templates.evaluate()
+  const d = templates.namespace.resolveDefinition(raw, { mangastream: tpl })
   const bridge = {
     resolveUrl: (url, base) => new URL(url, base).href,
     async request({ url }) {

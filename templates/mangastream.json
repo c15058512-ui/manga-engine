@@ -1,0 +1,41 @@
+{
+  "version": "0.1",
+  "nsfw": false,
+  "imageHeaders": { "Referer": "{baseUrl}/" },
+  "card": {
+    "title": "a@title",
+    "url": "a@href",
+    "cover": "img@data-src|img@src"
+  },
+  "operations": {
+    "popular": { "url": "/manga?page={page}&order=popular", "items": ".listupd .bsx" },
+    "latest": { "url": "/manga?page={page}&order=update", "items": ".listupd .bsx" },
+    "search": { "url": "/?s={query}&paged={page}", "items": ".listupd .bsx" },
+    "series": {
+      "url": "{url}",
+      "idUrl": "/manga/{id}",
+      "fields": {
+        "title": "h1.entry-title|.thumb img@alt",
+        "cover": ".thumb img@data-src|.thumb img@src",
+        "description": ".entry-content-single",
+        "author": ".imptdt:contains(Auteur) i",
+        "status": ".imptdt:contains(Statut) i",
+        "genres": [".mgen a"]
+      },
+      "chapters": {
+        "items": "#chapterlist li",
+        "fields": {
+          "name": ".chapternum",
+          "url": "a@href",
+          "date": ".chapterdate"
+        }
+      }
+    },
+    "pages": {
+      "url": "{url}",
+      "embeddedJson": "ts_reader.run(",
+      "items": "sources.0.images",
+      "value": "."
+    }
+  }
+}
