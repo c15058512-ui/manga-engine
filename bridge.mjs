@@ -2,7 +2,7 @@
 // native FFI boundaries (iOS JavaScriptCore, Android QuickJS, WebView IPC).
 import { createSource } from './core.mjs'
 
-function serializeError(error) {
+export function serializeError(error) {
   return {
     kind: error?.kind ?? 'parse',
     message: String(error?.message ?? error),

@@ -7,11 +7,11 @@ import { isPrivateHost, resolveUrl as defaultResolveUrl, urlOrigin } from './url
 const lists = ['popular', 'latest', 'search']
 const builtInTokens = new Set(['baseUrl', 'language', 'page', 'offset', 'query', 'url', 'id'])
 const forbiddenHeaders = new Set(['host', 'cookie', 'authorization', 'proxy-authorization', 'connection', 'content-length', 'transfer-encoding'])
-const object = value => value !== null && typeof value === 'object' && !Array.isArray(value)
-const string = value => typeof value === 'string' && value.trim().length > 0
-const positive = n => Number.isSafeInteger(n) && n > 0
+export const object = value => value !== null && typeof value === 'object' && !Array.isArray(value)
+export const string = value => typeof value === 'string' && value.trim().length > 0
+export const positive = n => Number.isSafeInteger(n) && n > 0
 
-function validateHostOrigin(value, allowWildcard = false) {
+export function validateHostOrigin(value, allowWildcard = false) {
   if (!string(value)) return false
   if (allowWildcard && /^https:\/\/\*\.[a-z0-9.-]+\.[a-z]+$/.test(value)) {
     const bare = value.slice('https://*.'.length)
@@ -152,14 +152,14 @@ export function validateDefinition(d) {
   return d
 }
 
-function expand(template, args) {
+export function expand(template, args) {
   return template.replace(/\{(\w+)\}/g, (_, key) => {
     if (!Object.hasOwn(args, key) || args[key] == null) fail('input', 'Missing URL parameter ' + key)
     return args[key]
   })
 }
 
-function checkResponse(response, meta = {}) {
+export function checkResponse(response, meta = {}) {
   const { status, body = '', contentType = '' } = response
   const isTextLike = !contentType || /^(?:text\/|application\/xhtml)/.test(contentType)
   const challengeBody = isTextLike &&

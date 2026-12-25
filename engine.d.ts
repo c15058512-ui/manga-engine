@@ -27,6 +27,11 @@ export interface Host {
   request: (req: HostRequest) => Promise<HostResponse>
 }
 
+export interface SyncHost {
+  resolveUrl?: (value: string, base?: string) => string
+  requestSync: (req: HostRequest) => HostResponse
+}
+
 export interface Card {
   title: string
   url: string
@@ -66,7 +71,7 @@ export interface EngineError {
 
 export type Envelope<T> = { ok: true; value: T } | { ok: false; error: EngineError }
 
-export interface Source {
+export interface SourceMeta {
   id: string
   name: string
   language: string
@@ -78,6 +83,9 @@ export interface Source {
   supportsLatest: boolean
   challenge: 'none' | 'cloudflare' | 'ddosguard' | 'login'
   filters: Record<string, string[]>
+}
+
+export interface Source extends SourceMeta {
   popular(page?: number, opts?: { signal?: AbortSignal }): Promise<Card[]>
   latest(page?: number, opts?: { signal?: AbortSignal }): Promise<Card[]>
   search(query: string, page?: number, filters?: Record<string, string>, opts?: { signal?: AbortSignal }): Promise<Card[]>
@@ -91,3 +99,30 @@ export interface Source {
   imageRequest(imageUrl: string, chapterUrl?: string): HostRequest
   probe(imageUrl: string, chapterUrl?: string): Promise<{ status: number; contentType: string; bytes: number }>
 }
+
+export interface SyncSource extends SourceMeta {
+  popular(page?: number): Card[]
+  latest(page?: number): Card[]
+  search(query: string, page?: number, filters?: Record<string, string>): Card[]
+  popularPage(page?: number): PageResult<Card>
+  latestPage(page?: number): PageResult<Card>
+  searchPage(query: string, page?: number, filters?: Record<string, string>): PageResult<Card>
+  series(urlOrId: string): SeriesDetails
+  seriesDetails(urlOrId: string): SeriesDetails
+  chapters(urlOrId: string): Chapter[]
+  pages(chapterUrl: string): string[]
+  imageRequest(imageUrl: string, chapterUrl?: string): HostRequest
+  probe(imageUrl: string, chapterUrl?: string): { status: number; contentType: string; bytes: number }
+}
+
+export interface SyncBridge {
+  list(): SourceMeta[]
+  invoke(sourceId: string, method: string, args?: unknown[]): Envelope<unknown>
+}
+
+export declare const bundledTemplates: Record<string, Record<string, unknown>>
+export declare function resolveDefinition(definition: Record<string, unknown>, templates?: Record<string, unknown>): Record<string, unknown>
+export declare function validateDefinition(definition: Record<string, unknown>): Record<string, unknown>
+export declare function createSyncSource(definition: Record<string, unknown>, host: SyncHost): SyncSource
+export declare function createSyncBridge(definitions: Record<string, unknown>[], host: SyncHost): SyncBridge
+export declare function invokeSyncJson(bridge: SyncBridge, requestJson: string): string
